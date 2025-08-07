@@ -1,0 +1,40 @@
+{% extends 'default.html' %}
+{% load custom_filters %}
+{% load static %}
+
+{% block title %}
+    {{ newsdetail.title|censor|default:"Новость не найдена" }}
+{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/news.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="news-container">
+    {% if newsdetail %}
+        <h1>{{ newsdetail.title|censor }}</h1>
+        <hr>
+        <table class="news-table detail-view">
+            <tr>
+                <th width="20%">Заголовок</th>
+                <td>{{ newsdetail.title|censor }}</td>
+            </tr>
+            <tr>
+                <th>Дата публикации</th>
+                <td>{{ newsdetail.created_at|date:"d.m.Y" }}</td>
+            </tr>
+            <tr>
+                <th>Текст</th>
+                <td class="news-content">{{ newsdetail.content|censor|linebreaks }}</td>
+            </tr>
+        </table>
+    {% else %}
+        <div class="no-news">
+            <h1>Новость не найдена</h1>
+            <hr>
+            <p>Запрошенная новость не существует или была удалена</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
